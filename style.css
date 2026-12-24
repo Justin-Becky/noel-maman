@@ -1,0 +1,170 @@
+@font-face {
+  font-family: Mansalva;
+  src: url("fonts/mansalva.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --ciel: #c27f93;
+  --papier: #fdfeff;
+  --ligne: #b5d0ea;
+  --marge: #e58a96;
+  --encre: #111;
+  --doublure: #a32a40;
+  /* Taille de l'enveloppe, limitée par la largeur et la hauteur de l'écran */
+  --l: min(86vw, 460px, 78svh);
+  --h: calc(var(--l) * .674);
+  --haut: calc(46svh - var(--h) / 2);
+  /* Hauteur d'une ligne de la feuille */
+  --rang: clamp(34px, 9.4vw, 42px);
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html { background: var(--ciel); -webkit-text-size-adjust: 100%; }
+html.ferme, html.bouge { overflow: hidden; }
+
+body {
+  min-height: 100svh;
+  font-family: Mansalva, "Comic Sans MS", cursive;
+  color: var(--encre);
+  overflow-x: hidden;
+}
+
+#neige { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.scene {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 28px 16px 40px;
+  z-index: 1;
+}
+
+/* L'enveloppe : toutes les couches ont la même boîte */
+.env {
+  position: absolute;
+  left: calc(50% - var(--l) / 2);
+  top: var(--haut);
+  width: var(--l);
+  height: var(--h);
+  pointer-events: none;
+}
+.env svg { display: block; width: 100%; height: 100%; }
+
+.env-dos {
+  z-index: 1;
+  border-radius: 10px;
+  border: calc(var(--l) * .014) solid #0e4639;
+}
+/* Doublure à carreaux, comme une chemise de bûcheron */
+.env-dos, .dedans {
+  background-color: var(--doublure);
+  background-image:
+    repeating-linear-gradient(0deg, #0003 0 14px, #0000 14px 28px),
+    repeating-linear-gradient(90deg, #0003 0 14px, #0000 14px 28px),
+    repeating-linear-gradient(0deg, #0000 0 20px, #e9d58a66 20px 21px, #0000 21px 28px),
+    repeating-linear-gradient(90deg, #0000 0 20px, #e9d58a66 20px 21px, #0000 21px 28px);
+}
+.env-devant { z-index: 3; }
+.env-devant svg { filter: drop-shadow(0 -1px 2px #06251d66); }
+.adresse {
+  position: absolute;
+  inset: auto 0 9%;
+  text-align: center;
+  color: #fff;
+  font-size: calc(var(--l) * .072);
+}
+
+.env-rabat { z-index: 4; perspective: 1100px; }
+.rabat {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 66%;
+  transform-origin: top;
+  transform-style: preserve-3d;
+}
+.face { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.dehors { filter: drop-shadow(0 3px 3px #06251d80); }
+.dedans { transform: rotateX(180deg); clip-path: polygon(0 100%, 100% 100%, 54% 5%, 50% 1%, 46% 5%); }
+
+.env-sceau { z-index: 5; }
+.env-sceau .appareil {
+  position: absolute;
+  left: 34.5%;
+  top: 42%;
+  width: 31%;
+  height: auto;
+  rotate: -5deg;
+  filter: drop-shadow(0 2px 2px #06251d80);
+}
+
+.ouvrir {
+  z-index: 6;
+  pointer-events: auto;
+  background: none;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ouvrir:focus-visible, .refermer:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
+.refermer:focus-visible { outline-color: var(--encre); }
+
+/* Le flash de l'appareil photo */
+.flash { position: fixed; inset: 0; z-index: 9; background: #fff; opacity: 0; pointer-events: none; }
+
+/* La neige au sol */
+.banc { position: fixed; inset: auto 0 0; height: 21svh; z-index: 2; pointer-events: none; }
+.banc svg { display: block; width: 100%; height: 100%; }
+html.lue .banc { z-index: 0; }
+
+/* La lettre : une feuille mobile avec ses trois trous */
+.lettre {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 560px);
+  padding: calc(var(--rang) * 2) 24px calc(var(--rang) * 1) 68px;
+  font-size: calc(var(--rang) * .66);
+  line-height: var(--rang);
+  transform-origin: 0 0;
+  border-radius: 3px;
+  outline: none;
+  background:
+    radial-gradient(circle at 24px 12%, var(--ciel) 8px, #0000 8.6px),
+    radial-gradient(circle at 24px 50%, var(--ciel) 8px, #0000 8.6px),
+    radial-gradient(circle at 24px 88%, var(--ciel) 8px, #0000 8.6px),
+    linear-gradient(90deg, #0000 52px, var(--marge) 52px 53.5px, #0000 53.5px),
+    linear-gradient(var(--papier) calc(var(--rang) * 1.8), #0000 0),
+    repeating-linear-gradient(var(--papier) 0 calc(var(--rang) - 1.5px), var(--ligne) calc(var(--rang) - 1.5px) var(--rang));
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 calc(var(--rang) * -.2);
+  box-shadow: 0 10px 26px #4a182c59;
+}
+.lettre h1 { font: inherit; font-size: 1.28em; line-height: var(--rang); margin-bottom: var(--rang); text-wrap: balance; }
+.lettre p + p { margin-top: var(--rang); }
+.lettre .signature { text-align: right; padding-right: 8%; font-size: 1.2em; line-height: var(--rang); }
+.refermer {
+  display: block;
+  margin: var(--rang) 0 0 -8px;
+  padding: 0 8px;
+  height: calc(var(--rang) * 1);
+  min-height: 34px;
+  font: inherit;
+  font-size: 17px;
+  color: #555;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+html.ferme .lettre { visibility: hidden; }
+html.lue .env { visibility: hidden; }
+html:not(.js) .env, html:not(.js) .banc { display: none; }
+html.bouge .refermer { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  #neige { display: none; }
+}

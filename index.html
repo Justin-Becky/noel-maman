@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Joyeux Noël maman</title>
+<meta name="claude:search" content="Une carte de Noël interactive pour une maman : une enveloppe verte fermée par un appareil photo, sous la neige. On touche l’appareil, le flash part, l’enveloppe s’ouvre et la lettre manuscrite sur feuille lignée en sort.">
+<meta name="description" content="Une lettre pour maman.">
+<meta name="theme-color" content="#c27f93">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/mansalva.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js', 'ferme');</script>
+</head>
+<body>
+<canvas id="neige" aria-hidden="true"></canvas>
+
+<main class="scene">
+  <div class="env env-dos" aria-hidden="true"></div>
+
+  <article class="lettre" id="lettre" tabindex="-1">
+    <h1>Joyeux Noël maman!</h1>
+    <p>Pour Noël, Jérémie, Audrey et moi avons décidé de te donner un photoshoot de Noël des enfants, avec chums et blondes.</p>
+    <p>Malheureusement, on n’a pas encore les photos, mais ça s’en vient, donc dès qu’on les a, on va pouvoir te les donner.</p>
+    <p class="signature">Tes enfants préférés</p>
+    <button type="button" class="refermer" id="refermer">Refermer</button>
+  </article>
+
+  <div class="env env-devant" aria-hidden="true">
+    <svg viewBox="0 0 460 310" preserveAspectRatio="none">
+      <path d="M0 8 L212 176 Q230 190 248 176 L460 8 V300 Q460 310 450 310 H10 Q0 310 0 300 Z" fill="#17604f"/>
+      <path d="M4 307 L190 160 M456 307 L270 160" stroke="#0e4639" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+    <span class="adresse">Pour maman</span>
+  </div>
+
+  <div class="env env-rabat" aria-hidden="true">
+    <div class="rabat">
+      <div class="face dehors">
+        <svg viewBox="0 0 460 205" preserveAspectRatio="none">
+          <path d="M10 0 H450 Q462 2 452 12 L250 194 Q230 210 210 194 L8 12 Q-2 2 10 0 Z" fill="#1f7461"/>
+        </svg>
+      </div>
+      <div class="face dedans"></div>
+    </div>
+  </div>
+
+  <div class="env env-sceau" aria-hidden="true">
+    <svg class="appareil" viewBox="0 0 150 104">
+      <path d="M50 16 L58 3 H92 L100 16 Z" fill="#e9e4e6"/>
+      <rect x="16" y="9" width="24" height="9" rx="3" fill="#d23c55"/>
+      <rect x="1" y="15" width="148" height="88" rx="13" fill="#2b2430"/>
+      <path d="M1 36 V28 Q1 15 14 15 H136 Q149 15 149 28 V36 Z" fill="#e9e4e6"/>
+      <rect x="112" y="20" width="26" height="12" rx="3" fill="#ffe9a8"/>
+      <rect x="64" y="7" width="22" height="7" rx="2" fill="#2b2430"/>
+      <circle cx="75" cy="62" r="35" fill="#e9e4e6"/>
+      <circle cx="75" cy="62" r="29" fill="#17131b"/>
+      <circle cx="75" cy="62" r="20" fill="#3d5f8c"/>
+      <circle cx="75" cy="62" r="11" fill="#1a2c4d"/>
+      <circle cx="66" cy="53" r="5.5" fill="#fff" opacity=".85"/>
+    </svg>
+  </div>
+
+  <button type="button" class="env ouvrir" id="ouvrir" aria-label="Prendre la photo et ouvrir la lettre"></button>
+</main>
+
+<div class="banc" aria-hidden="true">
+  <svg viewBox="0 0 1000 200" preserveAspectRatio="none">
+    <path d="M0 70 C140 10 260 20 420 62 S760 110 1000 34 V200 H0 Z" fill="#dbe8ef"/>
+    <path d="M0 112 C200 60 330 120 540 104 S860 60 1000 100 V200 H0 Z" fill="#f7fbfd"/>
+  </svg>
+</div>
+
+<div class="flash" aria-hidden="true"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
