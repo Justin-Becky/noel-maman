@@ -101,6 +101,40 @@ async function referme() {
 ouvrir.addEventListener('click', ouvre);
 refermer.addEventListener('click', referme);
 
+// La pile de photos : chaque photo garde son angle, la première est sur le dessus
+const pile = $('#pile');
+const angles = [-4, 7, -9, 4, -6, 10, -2, 6];
+const decalages = [[0, 0], [2, -1], [-2, 1], [1, 2], [-1, -2], [2, 1], [-2, -1], [1, 0]];
+let photos = [...pile.querySelectorAll('img')];
+let photoBouge = false;
+
+const range = () => photos.forEach((p, i) => { p.style.zIndex = photos.length - i; });
+
+photos.forEach((p, i) => {
+  p.style.setProperty('--angle', `${angles[i]}deg`);
+  p.style.setProperty('--dx', `${decalages[i][0]}cqw`);
+  p.style.setProperty('--dy', `${decalages[i][1]}cqw`);
+});
+range();
+
+pile.addEventListener('click', async () => {
+  if (photoBouge || occupe) return;
+  photoBouge = true;
+  const dessus = photos[0];
+  photos = [...photos.slice(1), dessus];
+  if (calme.matches) {
+    range();
+  } else {
+    // La photo du dessus glisse de côté, puis revient sous la pile
+    const cote = { transform: 'translateX(72%) rotate(9deg)' };
+    await joue(dessus, [{ transform: 'none' }, cote], 280, 'ease-out');
+    range();
+    await joue(dessus, [cote, { transform: 'none' }], 320, 'ease-in-out');
+    dessus.getAnimations().forEach((a) => a.cancel());
+  }
+  photoBouge = false;
+});
+
 // La neige qui tombe
 const toile = $('#neige');
 const ctx = toile.getContext('2d');

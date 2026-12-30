@@ -144,6 +144,34 @@ html.lue .banc { z-index: 0; }
 .lettre h1 { font: inherit; font-size: 1.28em; line-height: var(--rang); margin-bottom: var(--rang); text-wrap: balance; }
 .lettre p + p { margin-top: var(--rang); }
 .lettre .signature { text-align: right; padding-right: 8%; font-size: 1.2em; line-height: var(--rang); }
+/* La pile de photos : on touche pour passer à la suivante */
+.pile {
+  display: grid;
+  place-items: center;
+  width: calc(100% + 52px);
+  aspect-ratio: 1 / 1.14;
+  margin: var(--rang) 0 0 -48px;
+  padding: 0;
+  background: none;
+  border: 0;
+  container-type: inline-size;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.pile img {
+  grid-area: 1 / 1;
+  width: auto;
+  height: auto;
+  max-width: 88cqw;
+  max-height: 98cqw;
+  background: #fff;
+  border: 2.6cqw solid #fff;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #0000000f, 0 3px 9px #1a0d1459;
+  rotate: var(--angle);
+  translate: var(--dx) var(--dy);
+}
+.pile:focus-visible { outline: 3px solid var(--encre); outline-offset: 4px; border-radius: 4px; }
 .refermer {
   display: block;
   margin: var(--rang) 0 0 -8px;
