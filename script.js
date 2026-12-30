@@ -103,17 +103,19 @@ refermer.addEventListener('click', referme);
 
 // La pile de photos : chaque photo garde son angle, la première est sur le dessus
 const pile = $('#pile');
-const angles = [-4, 7, -9, 4, -6, 10, -2, 6];
-const decalages = [[0, 0], [2, -1], [-2, 1], [1, 2], [-1, -2], [2, 1], [-2, -1], [1, 0]];
+const angles = [-4, 7, -9, 4, -6, 10, -2, 6, -7];
+const decalages = [[0, 0], [2, -1], [-2, 1], [1, 2], [-1, -2], [2, 1], [-2, -1], [1, 0], [-1, 1]];
 let photos = [...pile.querySelectorAll('img')];
 let photoBouge = false;
 
 const range = () => photos.forEach((p, i) => { p.style.zIndex = photos.length - i; });
 
 photos.forEach((p, i) => {
-  p.style.setProperty('--angle', `${angles[i]}deg`);
-  p.style.setProperty('--dx', `${decalages[i][0]}cqw`);
-  p.style.setProperty('--dy', `${decalages[i][1]}cqw`);
+  // Les angles recommencent au début s'il y a plus de photos que d'angles
+  const [dx, dy] = decalages[i % decalages.length];
+  p.style.setProperty('--angle', `${angles[i % angles.length]}deg`);
+  p.style.setProperty('--dx', `${dx}cqw`);
+  p.style.setProperty('--dy', `${dy}cqw`);
 });
 range();
 
